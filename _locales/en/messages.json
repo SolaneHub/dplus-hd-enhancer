@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Disney+ 720p HD"
+  },
+  "extDescription": {
+    "message": "Forces native 720p HD resolution on Disney+ for Windows, prevents 480p SD drops, and applies dedicated sharpness filters."
+  }
+}

@@ -1,0 +1,135 @@
+/* Disney+ 720p HD - Clean On-Screen HUD Overlay with Identical Icon */
+
+#dplus-enhancer-hud {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  font-size: 12.5px;
+  color: #f8fafc;
+  background: rgba(10, 16, 30, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 210, 255, 0.15);
+  padding: 14px 18px;
+  min-width: 260px;
+  pointer-events: auto;
+  user-select: none;
+  transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  line-height: 1.45;
+}
+
+#dplus-enhancer-hud.dplus-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px) scale(0.97);
+}
+
+.dplus-hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+.dplus-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dplus-logo-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, rgba(0, 210, 255, 0.2), rgba(58, 123, 213, 0.1));
+  border: 1px solid rgba(0, 210, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 210, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.dplus-logo-svg {
+  width: 14px;
+  height: 14px;
+}
+
+.dplus-hud-title {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: -0.2px;
+  background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.dplus-hud-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2.5px 8px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.dplus-badge-hd {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.25);
+}
+
+.dplus-badge-sd {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+  border: 1px solid rgba(248, 113, 113, 0.4);
+}
+
+.dplus-hud-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 5px 0;
+  font-size: 12px;
+}
+
+.dplus-hud-label {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.dplus-hud-val {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #f8fafc;
+}
+
+/* Video Enhancer Filter Classes - 100% Neutral Color & Contrast */
+video.dplus-enhanced-low {
+  filter: url(#dplus-filter-sharpen-low) !important;
+}
+
+video.dplus-enhanced-medium {
+  filter: url(#dplus-filter-sharpen-med) !important;
+}
+
+video.dplus-enhanced-high {
+  filter: url(#dplus-filter-sharpen-high) !important;
+}
+
+video.dplus-enhanced-custom {
+  filter: url(#dplus-filter-sharpen-custom) !important;
+}

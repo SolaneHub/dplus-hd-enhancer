@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disney+ 720p HD</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo-badge">
+          <svg class="logo-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="url(#sparkle-grad)" />
+            <path d="M6.5 4.5L7.3 7L9.8 7.8L7.3 8.6L6.5 11.1L5.7 8.6L3.2 7.8L5.7 7L6.5 4.5Z" fill="url(#sparkle-grad)" opacity="0.85" />
+            <defs>
+              <linearGradient id="sparkle-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00f2fe" />
+                <stop offset="1" stop-color="#4facfe" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title" data-i18n="extTitle">Disney+ 720p HD</h1>
+          <p class="brand-subtitle" data-i18n="extSubtitle">Forza 720p Nativo su Windows</p>
+        </div>
+      </div>
+
+      <!-- Language Selector -->
+      <div class="lang-wrapper">
+        <select id="lang-select" class="lang-select" title="Language / Lingua">
+          <option value="auto">🌐 Auto</option>
+          <option value="it">🇮🇹 Italiano</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="zh">🇨🇳 中文</option>
+          <option value="hi">🇮🇳 हिन्दी</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="ar">🇸🇦 العربية</option>
+          <option value="bn">🇧🇩 বাংলা</option>
+          <option value="pt">🇧🇷 Português</option>
+          <option value="ru">🇷🇺 Русский</option>
+          <option value="ur">🇵🇰 اردو</option>
+          <option value="id">🇮🇩 Indonesia</option>
+          <option value="de">🇩🇪 Deutsch</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Live Status Card -->
+    <div class="status-card">
+      <div class="status-top">
+        <div class="live-indicator">
+          <span class="live-dot"></span>
+          <span class="status-title" data-i18n="streamStatus">Stato Riproduzione</span>
+        </div>
+        <span id="live-quality-badge" class="badge-pill badge-pending" data-i18n="detecting">Rilevamento...</span>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <span class="metric-label" data-i18n="resolution">Risoluzione</span>
+          <span id="stat-resolution" class="metric-value">--</span>
+        </div>
+        <div class="metric-divider"></div>
+        <div class="metric-box">
+          <span class="metric-label" data-i18n="buffer">Buffer</span>
+          <span id="stat-buffer" class="metric-value">--</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls Section -->
+    <div class="controls-list">
+      <!-- Force 720p HD -->
+      <div class="control-card">
+        <div class="control-header">
+          <div class="control-meta">
+            <span class="control-name" data-i18n="forceMaxQualityTitle">Forza 720p HD Nativo</span>
+            <span class="control-hint" data-i18n="forceMaxQualityDesc">Blocca a 720p HD ed evita il drop a 480p SD</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-force-quality" checked>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Detail Enhancer & Sharpening -->
+      <div class="control-card">
+        <div class="control-header">
+          <div class="control-meta">
+            <span class="control-name" data-i18n="detailFilterTitle">Filtro Dettagli HD</span>
+            <span class="control-hint" data-i18n="detailFilterDesc">Ricostruzione contorni e micro-texture</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-enhancer" checked>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+
+        <!-- Detail Presets & Slider Sub-Panel -->
+        <div class="enhancer-subpanel" id="sharpen-options">
+          <div class="subpanel-header">
+            <span class="subpanel-title" data-i18n="detailProfile">Profilo Dettaglio:</span>
+            <span id="sharpen-val-label" class="subpanel-val">75%</span>
+          </div>
+
+          <div class="preset-group">
+            <button type="button" class="preset-pill" data-level="low" data-i18n="presetDelicate">Delicato</button>
+            <button type="button" class="preset-pill active" data-level="medium" data-i18n="presetStudio">Studio HD</button>
+            <button type="button" class="preset-pill" data-level="high" data-i18n="presetUltra">Ultra</button>
+          </div>
+
+          <div class="slider-wrapper">
+            <input type="range" id="slider-sharpen" class="custom-slider" min="0.1" max="1.5" step="0.05" value="0.75">
+          </div>
+        </div>
+      </div>
+
+      <!-- HUD Toggle -->
+      <div class="control-card">
+        <div class="control-header">
+          <div class="control-meta">
+            <span class="control-name" data-i18n="hudTitle">Overlay Statistiche (HUD)</span>
+            <span class="control-hint" data-i18n="hudDesc">Pannello informativo a schermo</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-hud" checked>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Banner -->
+    <footer class="info-banner">
+      <div class="info-icon">💡</div>
+      <p class="info-text" data-i18n="footerInfo">Il plugin blocca Disney+ su Windows al massimo consentito (720p HD nativo) evitando il degrado a 480p SD.</p>
+    </footer>
+  </div>
+
+  <script src="../content/i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
