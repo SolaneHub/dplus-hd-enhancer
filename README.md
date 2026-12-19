@@ -130,4 +130,6 @@ Contributions, bug reports, and feature requests are welcome! Please read [CONTR
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE) © 2026 **SolaneHub**.
+
+Attribution is required: any copy, fork, or substantial portion of this software must retain the original copyright notice and permission notice from [LICENSE](LICENSE), crediting **SolaneHub** and linking back to this repository (`https://github.com/SolaneHub/dplus-hd-enhancer`).
